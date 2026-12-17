@@ -36,6 +36,11 @@ public class TodoApp {
             System.out.println("5. Exit");
             System.out.print("Choose an option: ");
 
+            if (!scanner.hasNext()) {
+                System.out.println("\nNo input available. Exiting.");
+                break;
+            }
+
             if (!scanner.hasNextInt()) {
                 System.out.println("Please enter a valid number.");
                 scanner.next(); // Clear invalid input
@@ -43,11 +48,17 @@ public class TodoApp {
             }
 
             int choice = scanner.nextInt();
-            scanner.nextLine(); // Consume newline
+            if (scanner.hasNextLine()) {
+                scanner.nextLine(); // Consume newline
+            }
 
             switch (choice) {
                 case 1:
                     System.out.print("Enter task description: ");
+                    if (!scanner.hasNextLine()) {
+                        running = false;
+                        break;
+                    }
                     String desc = scanner.nextLine();
                     tasks.add(new Task(desc));
                     System.out.println("Task added!");
@@ -75,7 +86,9 @@ public class TodoApp {
                             System.out.println("Invalid task number.");
                         }
                     }
-                    scanner.nextLine();
+                    if (scanner.hasNextLine()) {
+                        scanner.nextLine();
+                    }
                     break;
 
                 case 4:
@@ -89,7 +102,9 @@ public class TodoApp {
                             System.out.println("Invalid task number.");
                         }
                     }
-                    scanner.nextLine();
+                    if (scanner.hasNextLine()) {
+                        scanner.nextLine();
+                    }
                     break;
 
                 case 5:
